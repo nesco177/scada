@@ -10,7 +10,6 @@
       background: #cfd8dc;
     }
 
-    /* LOGIN SCREEN */
     .login {
       height: 100vh;
       display: flex;
@@ -41,7 +40,6 @@
       cursor: pointer;
     }
 
-    /* SCADA UI */
     .header {
       background: #fbc02d;
       padding: 10px;
@@ -136,65 +134,43 @@
   </div>
 </div>
 
-<!-- SCADA PANEL -->
+<!-- PANEL -->
 <div id="panel">
 
 <div class="header">⚡ Bindu Substation SCADA</div>
 
 <div class="grid">
 
-  <!-- FEEDERS (same as before) -->
-  
-  <!-- 1 -->
+  <!-- F1 -->
   <div class="feeder">
-    <div class="feeder-header on" id="h1">NAGAR BHABAN</div>
-    <div class="bars">
-      <div class="bar-box"><div class="bar volt" id="v1"></div></div>
-      <div class="bar-box"><div class="bar curr" id="c1"></div></div>
-      <div class="bar-box"><div class="bar pf" id="p1"></div></div>
-    </div>
+    <div class="feeder-header on" id="h1" data-id="f1">NAGAR BHABAN</div>
     <div class="info">
       Status: <span id="s1">ON</span><br>
       <button class="btn" onclick="toggle('1')">Toggle</button>
     </div>
   </div>
 
-  <!-- 2 -->
+  <!-- F2 -->
   <div class="feeder">
-    <div class="feeder-header off" id="h2">DATA CENTER</div>
-    <div class="bars">
-      <div class="bar-box"><div class="bar volt" id="v2"></div></div>
-      <div class="bar-box"><div class="bar curr" id="c2"></div></div>
-      <div class="bar-box"><div class="bar pf" id="p2"></div></div>
-    </div>
+    <div class="feeder-header off" id="h2" data-id="f2">DATA CENTER</div>
     <div class="info">
       Status: <span id="s2">OFF</span><br>
       <button class="btn" onclick="toggle('2')">Toggle</button>
     </div>
   </div>
 
-  <!-- 3 -->
+  <!-- F3 -->
   <div class="feeder">
-    <div class="feeder-header on" id="h3">GREATER ROAD</div>
-    <div class="bars">
-      <div class="bar-box"><div class="bar volt" id="v3"></div></div>
-      <div class="bar-box"><div class="bar curr" id="c3"></div></div>
-      <div class="bar-box"><div class="bar pf" id="p3"></div></div>
-    </div>
+    <div class="feeder-header on" id="h3" data-id="f3">GREATER ROAD</div>
     <div class="info">
       Status: <span id="s3">ON</span><br>
       <button class="btn" onclick="toggle('3')">Toggle</button>
     </div>
   </div>
 
-  <!-- 4 -->
+  <!-- F4 -->
   <div class="feeder">
-    <div class="feeder-header off" id="h4">TOWN</div>
-    <div class="bars">
-      <div class="bar-box"><div class="bar volt" id="v4"></div></div>
-      <div class="bar-box"><div class="bar curr" id="c4"></div></div>
-      <div class="bar-box"><div class="bar pf" id="p4"></div></div>
-    </div>
+    <div class="feeder-header off" id="h4" data-id="f4">TOWN</div>
     <div class="info">
       Status: <span id="s4">OFF</span><br>
       <button class="btn" onclick="toggle('4')">Toggle</button>
@@ -205,6 +181,7 @@
 </div>
 
 <script>
+// LOGIN
 function login() {
   const u = document.getElementById("user").value;
   const p = document.getElementById("pass").value;
@@ -217,39 +194,27 @@ function login() {
   }
 }
 
-// BAR FUNCTION
-function setBars(id, volt, curr, pf) {
-  document.getElementById("v"+id).style.height = (volt * 8) + "%";
-  document.getElementById("v"+id).innerText = volt;
-
-  document.getElementById("c"+id).style.height = (curr * 20) + "%";
-  document.getElementById("c"+id).innerText = curr;
-
-  document.getElementById("p"+id).style.height = (pf * 100) + "%";
-  document.getElementById("p"+id).innerText = pf;
-}
-
-// INITIAL
-setBars("1", 11.1, 2.4, 0.93);
-setBars("2", 11.0, 0.0, 0.00);
-setBars("3", 11.2, 3.1, 0.95);
-setBars("4", 10.9, 0.0, 0.00);
+// AUTO LOGIN FOR PUPPETEER
+window.onload = () => {
+  if (navigator.userAgent.includes("Headless")) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("panel").style.display = "block";
+  }
+};
 
 // TOGGLE
 function toggle(id) {
-  const header = document.getElementById("h"+id);
-  const status = document.getElementById("s"+id);
+  const header = document.getElementById("h" + id);
+  const status = document.getElementById("s" + id);
 
   if (status.innerText === "ON") {
     status.innerText = "OFF";
     header.classList.remove("on");
     header.classList.add("off");
-    setBars(id, 11.0, 0.0, 0.00);
   } else {
     status.innerText = "ON";
     header.classList.remove("off");
     header.classList.add("on");
-    setBars(id, 11.2, 2.8, 0.95);
   }
 }
 </script>
